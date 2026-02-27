@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Modeling - Dravex Studio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Courier+Prime:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-bg: #0a0a0f;
+            --darker-bg: #050508;
+            --card-bg: #1a1a2e;
+            --accent-red: #ff1744;
+            --accent-purple: #9c27b0;
+            --accent-cyan: #00e5ff;
+            --text-light: #e0e0e0;
+            --text-dim: #888;
+        }
+
+        body {
+            font-family: 'Courier Prime', monospace;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--darker-bg) 100%);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 23, 68, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(156, 39, 176, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            z-index: 1000;
+            border-bottom: 2px solid var(--accent-red);
+            box-shadow: 0 0 20px rgba(255, 23, 68, 0.2);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .logo:hover {
+            filter: drop-shadow(0 0 10px rgba(255, 23, 68, 0.4));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            position: relative;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-red);
+            text-shadow: 0 0 10px rgba(255, 23, 68, 0.6);
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 80px;
+            padding: 1rem 2rem;
+            color: var(--accent-red);
+            text-decoration: none;
+            border: 2px solid var(--accent-red);
+            transition: all 0.3s;
+            margin-left: 2rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .back-home:hover {
+            background: rgba(255, 23, 68, 0.1);
+            box-shadow: 0 0 15px rgba(255, 23, 68, 0.3);
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero {
+            max-width: 1400px;
+            margin: 100px auto 0;
+            padding: 4rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-purple), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            color: var(--text-dim);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        .content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin: 6rem 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: var(--text-light);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title span {
+            color: var(--accent-red);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-purple));
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 2px solid rgba(255, 23, 68, 0.2);
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 23, 68, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .project-card:hover::before {
+            left: 100%;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent-red);
+            transform: translateY(-8px);
+            box-shadow: 0 0 40px rgba(255, 23, 68, 0.4);
+        }
+
+        .project-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--accent-red);
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .project-card p {
+            color: var(--text-dim);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.4rem 0.9rem;
+            background: rgba(156, 39, 176, 0.2);
+            border: 1px solid rgba(156, 39, 176, 0.4);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--accent-purple);
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .viewer-section {
+            background: var(--card-bg);
+            border: 2px solid rgba(255, 23, 68, 0.2);
+            padding: 3rem;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .viewer-section:hover {
+            border-color: var(--accent-red);
+            box-shadow: 0 0 30px rgba(255, 23, 68, 0.2);
+        }
+
+        .viewer-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent-red);
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .viewer-section p {
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        #viewer {
+            width: 100%;
+            height: 500px;
+            border: 2px solid rgba(255, 23, 68, 0.3);
+            box-shadow: 0 0 20px rgba(255, 23, 68, 0.2);
+        }
+
+        .process {
+            background: linear-gradient(135deg, rgba(255, 23, 68, 0.05), rgba(156, 39, 176, 0.05));
+            border: 2px solid rgba(156, 39, 176, 0.2);
+            padding: 3rem;
+            margin: 4rem 0;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-red), var(--accent-purple));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .step h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            color: var(--accent-cyan);
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .step p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-box {
+            background: var(--card-bg);
+            border: 2px solid rgba(156, 39, 176, 0.2);
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .service-box:hover {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 30px rgba(156, 39, 176, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .service-box h3 {
+            color: var(--accent-cyan);
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .service-box p {
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-dim);
+            border-top: 2px solid var(--accent-red);
+            margin-top: 4rem;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        footer a {
+            color: var(--text-dim);
+            text-decoration: none;
+            margin: 0 1.5rem;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: var(--accent-red);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            #viewer {
+                height: 300px;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">⚡ DRAVEX</a>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#portfolio">Portfolio</a></li>
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#work">Work</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <a href="index.html" class="back-home">← Back Home</a>
+
+    <main>
+        <section class="hero">
+            <h1>Product <span>Modeling</span></h1>
+            <p>High-detail 3D product models for e-commerce, marketing, and manufacturing. Professional renders that showcase your products in stunning detail.</p>
+        </section>
+
+        <div class="content">
+            <div class="viewer-section">
+                <h3>Interactive Product Viewer</h3>
+                <p>Rotate • Zoom • Experience your products in 3D</p>
+                <canvas id="viewer"></canvas>
+                <p style="color: var(--text-dim); margin-top: 1rem; font-size: 0.9rem;">💡 Upload your product .glb or .gltf models for interactive showcase</p>
+            </div>
+
+            <section>
+                <h2 class="section-title">Featured <span>Projects</span></h2>
+                <div class="project-grid">
+                    <div class="project-card">
+                        <div class="project-icon">⌚</div>
+                        <h3>Luxury Watch Design</h3>
+                        <p>High-detail luxury timepiece with photorealistic materials, metals, and glass rendering.</p>
+                        <div>
+                            <span class="tag">Luxury</span>
+                            <span class="tag">Watch</span>
+                            <span class="tag">Detail</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-icon">🎧</div>
+                        <h3>Electronics & Gadgets</h3>
+                        <p>Modern consumer electronics with realistic materials, cables, and component details.</p>
+                        <div>
+                            <span class="tag">Electronics</span>
+                            <span class="tag">Tech</span>
+                            <span class="tag">Consumer</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-icon">👗</div>
+                        <h3>Fashion & Accessories</h3>
+                        <p>Clothing and accessory modeling with fabric simulation and detailed materials.</p>
+                        <div>
+                            <span class="tag">Fashion</span>
+                            <span class="tag">Clothing</span>
+                            <span class="tag">Fabric</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-icon">🍽️</div>
+                        <h3>Food & Beverage</h3>
+                        <p>Realistic food and beverage product modeling for marketing and e-commerce.</p>
+                        <div>
+                            <span class="tag">Food</span>
+                            <span class="tag">Beverage</span>
+                            <span class="tag">Photorealistic</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-icon">🏋️</div>
+                        <h3>Sports Equipment</h3>
+                        <p>Athletic and fitness equipment with detailed materials and realistic lighting.</p>
+                        <div>
+                            <span class="tag">Sports</span>
+                            <span class="tag">Fitness</span>
+                            <span class="tag">Equipment</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-icon">🪴</div>
+                        <h3>Home & Decor</h3>
+                        <p>Interior home products, furniture, and decorative items with lifestyle contexts.</p>
+                        <div>
+                            <span class="tag">Home</span>
+                            <span class="tag">Decor</span>
+                            <span class="tag">Furniture</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section-title">My <span>Process</span></h2>
+                <div class="process">
+                    <div class="process-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <h4>Concept & Reference</h4>
+                            <p>Gather reference images and understand product specifications.</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <h4>3D Modeling</h4>
+                            <p>Build detailed 3D model with accurate proportions and details.</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <h4>UV Mapping</h4>
+                            <p>Prepare model for texturing with proper UV layouts.</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <h4>Texturing & Materials</h4>
+                            <p>Apply realistic PBR textures and material properties.</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <h4>Rendering</h4>
+                            <p>Professional render with product photography-style lighting.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section-title">Services <span>Offered</span></h2>
+                <div class="services-grid">
+                    <div class="service-box">
+                        <h3>✓ Product Modeling</h3>
+                        <p>High-detail 3D modeling from specifications, images, or samples.</p>
+                    </div>
+                    <div class="service-box">
+                        <h3>✓ Product Rendering</h3>
+                        <p>Photorealistic renders with professional lighting and composition.</p>
+                    </div>
+                    <div class="service-box">
+                        <h3>✓ E-Commerce Assets</h3>
+                        <p>Product images optimized for online stores and catalogs.</p>
+                    </div>
+                    <div class="service-box">
+                        <h3>✓ 3D Printing Models</h3>
+                        <p>Optimized models for 3D printing and manufacturing.</p>
+                    </div>
+                    <div class="service-box">
+                        <h3>✓ Animation & Turntables</h3>
+                        <p>Product animations and 360° turntable videos.</p>
+                    </div>
+                    <div class="service-box">
+                        <h3>✓ Material Development</h3>
+                        <p>Custom materials for accurate product representation.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <a href="index.html#portfolio">Portfolio</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#contact">Contact</a>
+        <p>&copy; 2024 Dravex Studio. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        const canvas = document.getElementById('viewer');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+        renderer.setClearColor(0x000000, 0);
+        camera.position.z = 3;
+
+        const group = new THREE.Group();
+        scene.add(group);
+
+        const sphereGeometry = new THREE.SphereGeometry(1, 32, 32);
+        const sphereMaterial = new THREE.MeshStandardMaterial({
+            color: 0xff1744,
+            metalness: 0.3,
+            roughness: 0.4,
+        });
+        const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+        group.add(sphere);
+
+        const cylinderGeometry = new THREE.CylinderGeometry(0.3, 0.3, 2, 16);
+        const cylinderMaterial = new THREE.MeshStandardMaterial({
+            color: 0x00e5ff,
+            metalness: 0.8,
+            roughness: 0.2,
+        });
+        const cylinder = new THREE.Mesh(cylinderGeometry, cylinderMaterial);
+        cylinder.position.set(1.2, 0, 0);
+        group.add(cylinder);
+
+        const light1 = new THREE.DirectionalLight(0xffffff, 1);
+        light1.position.set(5, 5, 5);
+        scene.add(light1);
+
+        const light2 = new THREE.DirectionalLight(0xff1744, 0.5);
+        light2.position.set(-5, -5, 5);
+        scene.add(light2);
+
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
+
+        function animate() {
+            requestAnimationFrame(animate);
+            group.rotation.x += 0.005;
+            group.rotation.y += 0.008;
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            const width = canvas.clientWidth;
+            const height = canvas.clientHeight;
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+            renderer.setSize(width, height);
+        });
+    </script>
+</body>
+</html>
